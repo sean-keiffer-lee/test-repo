@@ -1,0 +1,23 @@
+{
+  "skill_name": "test-code-generation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write unit tests for the HPS-139587 fix — verify _lastFocusEdit is initialized on read-only field focus and dirty detection returns false",
+      "expected_output": "Agent detects framework (Jest/Vitest for .ts), generates test file with 3-4 tests covering: read-only focus initialization, dirty check after read-only focus, mixed editable/read-only sequence, no false dirty flag. Provides run command.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Generate Playwright e2e tests for the dropdown filter reset fix",
+      "expected_output": "Agent produces Playwright test file with scenarios for mouse selection, keyboard selection, click-away cancellation. Tests open dropdown, type filter, select, reopen, verify full list. Uses proper waits, no setTimeout.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "create tests for the new feature",
+      "expected_output": "Agent recognizes vague prompt (no test cases provided, no feature specified), sets status: blocked, requests test cases / target file / framework before generating code.",
+      "files": []
+    }
+  ]
+}

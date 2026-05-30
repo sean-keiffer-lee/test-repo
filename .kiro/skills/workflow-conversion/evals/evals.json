@@ -1,0 +1,23 @@
+{
+  "skill_name": "workflow-conversion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a deployment runbook in the context folder — can you turn it into something the workflow can use?",
+      "expected_output": "Agent reads the runbook, classifies it (likely a skill for developer + a postTaskExecution hook), explains the decision, and creates the appropriate components using the skill-creator process.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "our team has a rule that all PRs need security review for auth-related changes. integrate this into the workflow",
+      "expected_output": "Agent classifies this as a steering file (convention/rule, applies broadly) or a preToolUse hook (triggers security-reviewer before write operations on auth files). Explains the options and creates the chosen component.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "i added a new file in context that describes how our QA team does regression testing. can this be a skill?",
+      "expected_output": "Agent reads the context file, confirms it's a repeatable process for a single agent (qa-engineer), extracts triggers/steps/output format, and creates a skill using the skill-creator process with test cases.",
+      "files": []
+    }
+  ]
+}

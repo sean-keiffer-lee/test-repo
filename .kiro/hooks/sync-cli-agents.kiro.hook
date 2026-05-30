@@ -1,0 +1,13 @@
+{
+  "name": "Sync CLI Agent Configs",
+  "version": "1.0.0",
+  "description": "When an IDE agent definition (.md) or skill (SKILL.md) is edited, regenerate the corresponding CLI JSON config to keep both formats in sync.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [".kiro/agents/*.md", ".kiro/agents/skills/**/SKILL.md"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "An agent definition or skill was just edited. Sync the CLI agent configs:\n\n1. Read the edited file to understand what changed.\n2. For each agent `.md` file in `.kiro/agents/`, ensure a corresponding `.json` file exists alongside it with the CLI format.\n3. The JSON config should:\n   - Use the agent's `name` and `description` from the markdown frontmatter\n   - Set `prompt` to `file://./prompts/<agent-name>.md` (the prompt content file)\n   - Set `tools` to `[\"*\"]` (all tools available)\n   - Set `resources` to include the agent's skills: `skill://.kiro/agents/skills/<agent-name>/**/SKILL.md`\n   - Also include shared skills: `skill://.kiro/agents/skills/shared/**/SKILL.md`\n   - Set `includeMcpJson` to `true`\n4. If the `.kiro/agents/prompts/` folder doesn't exist, create it.\n5. Extract the prompt content (everything after the frontmatter) from the `.md` file and save it to `.kiro/agents/prompts/<agent-name>.md`.\n6. Report what was synced.\n\nDo NOT modify the original `.md` files — they remain the source of truth for the IDE."
+  }
+}

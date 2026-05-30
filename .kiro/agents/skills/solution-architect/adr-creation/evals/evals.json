@@ -1,0 +1,23 @@
+{
+  "skill_name": "adr-creation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "we decided to use Redis for session storage instead of the current in-memory approach — document this as an ADR",
+      "expected_output": "Agent produces a properly structured ADR with frontmatter (adr_id, title, status, date), Context explaining why in-memory is insufficient, at least 2 options (in-memory, Redis, possibly database-backed), clear Decision statement, and Consequences with both positive and negative impacts.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "we need to decide whether to scope control IDs per page or globally — the current global approach causes false duplicate errors when multiple detail pages load. write up the options",
+      "expected_output": "Agent creates an ADR in 'proposed' status with the duplicate ID context, options including per-page scoping, prefixed IDs, and possibly keeping global with deduplication logic. Each option has pros/cons/effort. No premature decision since status is proposed.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "why did we choose event sourcing for the audit trail? I can't find any documentation on this decision",
+      "expected_output": "Agent recognizes this as a missing ADR situation, asks clarifying questions about the context (or notes what's unknown), and produces a retroactive ADR documenting the decision with best-available context, marking gaps where information is needed.",
+      "files": []
+    }
+  ]
+}

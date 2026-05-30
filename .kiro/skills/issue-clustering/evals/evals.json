@@ -1,0 +1,23 @@
+{
+  "skill_name": "issue-clustering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "cluster the active sprint tickets by shared root cause",
+      "expected_output": "Agent fetches sprint tickets via Jira MCP, applies multi-pass clustering (file/error/semantic), produces cluster table with confidence levels, identifies standalones, recommends work order based on shared-fix efficiency.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "find related issues to HPS-137918 in our backlog",
+      "expected_output": "Agent treats HPS-137918 as anchor, searches for tickets with similar symptoms (duplicate ID errors), error messages, or affected files. Returns ranked list with similarity confidence.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "we have 50 bug tickets, group them so the team can plan sprint work",
+      "expected_output": "Agent fetches all 50 tickets, applies clustering, produces cluster summary + details + standalones + recommended order. Includes load balance considerations (don't suggest one person owns 30 tickets).",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "comprehensive-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "review the PR for HPS-139587 — the fix that removes the read-only guard in _setupEvents",
+      "expected_output": "Agent reviews the diff across security/performance/correctness/maintainability/conventions. Notes that the change is small and targeted, flags any test coverage gaps, identifies positive findings (no security implications, simple fix), provides severity-sorted findings.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "automated review of the new authentication module",
+      "expected_output": "Agent reads the auth module files, applies all 5 review dimensions with security as a high-priority area (auth context), produces findings table with critical/high/medium/low. Includes positive findings if applicable.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "review this code please",
+      "expected_output": "Agent recognizes vague prompt, asks what code to review (file path, PR, module), or sets status: blocked if no context can be derived.",
+      "files": []
+    }
+  ]
+}

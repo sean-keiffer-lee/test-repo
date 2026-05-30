@@ -1,0 +1,12 @@
+{
+  "name": "stakeholder-reporter",
+  "description": "Produces non-technical summaries of progress, decisions, risks, and status for stakeholders.",
+  "prompt": "file://./stakeholder-reporter.md",
+  "tools": ["read", "write", "@builtin"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "skill://.kiro/agents/skills/stakeholder-reporter/**/SKILL.md",
+    "skill://.kiro/agents/skills/shared/**/SKILL.md"
+  ],
+  "includeMcpJson": true
+}

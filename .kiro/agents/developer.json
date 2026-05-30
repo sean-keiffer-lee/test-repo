@@ -1,0 +1,12 @@
+{
+  "name": "developer",
+  "description": "Implements code following architectural designs, applies best practices, and produces working software.",
+  "prompt": "file://./developer.md",
+  "tools": ["*"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "skill://.kiro/agents/skills/developer/**/SKILL.md",
+    "skill://.kiro/agents/skills/shared/**/SKILL.md"
+  ],
+  "includeMcpJson": true
+}

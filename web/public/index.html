@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Tracker</title>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://unpkg.com/@capacitor/core@latest/dist/capacitor.js"></script>
+  <script src="https://unpkg.com/@capacitor/camera@latest/dist/plugin.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Auth Screen -->
+  <div class="auth-container" id="authContainer">
+    <div class="auth-card">
+      <h1>💰 Finance Tracker</h1>
+      <p class="auth-subtitle" id="authSubtitle">Sign in to continue</p>
+      
+      <form id="authForm" autocomplete="on">
+        <div class="form-group">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="Min 8 characters" required minlength="8" autocomplete="current-password">
+        </div>
+        <div class="auth-error" id="authError"></div>
+        <button type="submit" class="auth-btn" id="authSubmitBtn">Sign In</button>
+      </form>
+      
+      <p class="auth-toggle">
+        <span id="authToggleText">Don't have an account?</span>
+        <a href="#" id="authToggleLink">Register</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Main App (hidden until authenticated) -->
+  <div class="app" id="mainApp" style="display:none;">
+    <!-- Header with logout -->
+    <div class="app-header">
+      <span class="user-email" id="userEmail"></span>
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+
+    <!-- Left: Scanner -->
+    <div class="scanner-panel">
+      <h2>📸 Scan Receipt</h2>
+      
+      <div class="capture-area" id="captureArea">
+        <p>Click to select an image or use camera</p>
+      </div>
+      
+      <button class="camera-btn" id="cameraBtn">📷 Use Camera</button>
+      <button class="camera-btn file-btn" id="fileBtn">📁 Select Image File</button>
+      <input type="file" id="fileInput" accept="image/*" style="display:none">
+      <button class="scan-btn" id="scanBtn" disabled>🔍 Scan Receipt (OCR)</button>
+      
+      <div class="progress" id="progress" style="display:none;">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="progress-text" id="progressText">Initializing OCR...</p>
+      </div>
+      
+      <div class="parsed-items" id="parsedItems" style="display:none;">
+        <h3>Parsed Items</h3>
+        <div id="itemsList"></div>
+        <button class="add-item-btn" id="addItemBtn">+ Add Item</button>
+        
+        <div class="store-input">
+          <label>Store Name</label>
+          <input type="text" id="storeName" placeholder="Store name...">
+        </div>
+        
+        <button class="save-expense-btn" id="saveBtn">💾 Save Expense</button>
+      </div>
+    </div>
+    
+    <!-- Right: Expense List -->
+    <div class="expenses-panel">
+      <h2>💰 Expenses</h2>
+      <div class="total-bar">
+        <span class="label">Total Spent</span>
+        <span class="amount" id="totalAmount">$0.00</span>
+      </div>
+      <div id="expensesList">
+        <div class="empty-state">
+          <p>📋</p>
+          <p>No expenses yet. Scan a receipt to get started.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Camera Modal -->
+  <div class="camera-modal" id="cameraModal">
+    <video id="cameraVideo" autoplay playsinline></video>
+    <canvas id="cameraCanvas" style="display:none;"></canvas>
+    <div class="controls">
+      <button class="snap-btn" id="snapBtn">📸 Capture</button>
+      <button class="close-btn" id="closeCameraBtn">✕ Close</button>
+    </div>
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: finance-tracker-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: API_KEY
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false

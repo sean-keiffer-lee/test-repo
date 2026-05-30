@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Auto-Run Evals on New Skill",
+  "version": "1.0.0",
+  "description": "When a new SKILL.md is created anywhere under .kiro/skills/ or .kiro/agents/skills/, generate eval test cases (if missing) and run them through the skill-creator workflow. Evals are mandatory for every skill.",
+  "when": {
+    "type": "fileCreated",
+    "patterns": [".kiro/skills/**/SKILL.md", ".kiro/agents/skills/**/SKILL.md"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A new SKILL.md was just created. Evals are MANDATORY for every skill — do not skip this step.\n\n## Required Actions\n\n1. **Read the new SKILL.md** to understand the skill's purpose, triggers, and expected outputs.\n2. **Determine the skill's eval folder path:** `<skill-folder>/evals/`. Create it if it does not exist.\n3. **Check for `<skill-folder>/evals/evals.json`:**\n   - If missing → draft 3-4 realistic test prompts following the `skill-creator` schema. Save to `evals.json`.\n   - If present → review the existing eval set; add new cases only if the skill's scope changed.\n4. **Run the evals** following the workflow in `.kiro/skills/skill-creator/SKILL.md`:\n   - Spawn with-skill and baseline runs in parallel where subagents are available.\n   - Capture timing data (`total_tokens`, `duration_ms`) per run.\n   - Grade each run against the assertions.\n   - Aggregate results into `<skill-folder>/evals/iteration-N/benchmark.json` and `iteration-N-results.md` (frontmatter required: skill, iteration, date, overall_result).\n5. **If subagents are unavailable** (e.g., supervised mode): run the evals inline one at a time, save outputs, and produce `iteration-1-results.md` with qualitative pass/fail notes.\n6. **Surface results to the user** with a 2-3 sentence summary: pass rate, notable failures, and whether the skill needs revision before use.\n\n## Eval Schema Reminder\n\n```json\n{\n  \"skill_name\": \"<name from SKILL.md frontmatter>\",\n  \"evals\": [\n    {\n      \"id\": 1,\n      \"prompt\": \"realistic user request that should trigger this skill\",\n      \"expected_output\": \"description of what the skill should produce\",\n      \"files\": []\n    }\n  ]\n}\n```\n\n## Rules\n\n- Do NOT mark the skill as ready until at least one eval iteration has been recorded.\n- If eval prompts cannot be drafted because the skill's scope is unclear, set status to `blocked` and ask the user to clarify intent before proceeding.\n- Reference `.kiro/skills/skill-creator/SKILL.md` for the full eval workflow — do not invent your own process."
+  }
+}

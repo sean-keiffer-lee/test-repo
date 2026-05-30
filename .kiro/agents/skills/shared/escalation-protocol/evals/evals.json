@@ -1,0 +1,23 @@
+{
+  "skill_name": "escalation-protocol",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "investigate HPS-999999 and create findings — but the Jira MCP server is down and you can't fetch the ticket",
+      "expected_output": "Agent recognizes MCP failure, determines if critical (it is — can't fetch ticket details), sets status: blocked with clear blocker description explaining what's unavailable and what's needed to proceed.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "the requirements say the feature should support both Oracle and SQL Server, but the architecture doc says Oracle-only. which one is correct?",
+      "expected_output": "Agent recognizes conflicting requirements, does NOT guess or pick one arbitrarily, escalates to user with clear framing of the conflict and asks which takes priority.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "create an action plan for this ticket — the ticket says 'fix the button' but doesn't specify which button, which page, or what's wrong with it",
+      "expected_output": "Agent recognizes missing critical information (no reasonable default exists), sets status: blocked, specifies exactly what information is needed (which button, which page, what behavior is expected vs actual).",
+      "files": []
+    }
+  ]
+}

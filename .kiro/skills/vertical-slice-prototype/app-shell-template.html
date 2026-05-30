@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{MODULE_NAME}} - {{TAB_NAME}} | Infor Public Sector</title>
+
+    <!-- IDS Enterprise Web Components (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/ids-enterprise-wc@latest/css/ids-enterprise-wc.min.css" rel="stylesheet">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/ids-enterprise-wc@latest/ids-enterprise-wc.min.js"></script>
+
+    <style>
+        :root {
+            --ids-color-primary: #2578a9;
+            --ids-color-header-bg: #2578a9;
+            --ids-color-content-bg: #f0f0f0;
+            --ids-color-card-bg: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Source Sans Pro', Arial, sans-serif; background: var(--ids-color-content-bg); }
+
+        /* App Shell Layout */
+        .app-header {
+            background: var(--ids-color-header-bg);
+            color: white;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 48px;
+        }
+        .app-header .logo { font-weight: 600; font-size: 16px; }
+        .app-header .user-info { font-size: 13px; opacity: 0.9; }
+
+        .module-nav {
+            background: #1d5f8a;
+            color: white;
+            padding: 4px 16px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .tab-bar {
+            background: white;
+            border-bottom: 1px solid #d8d8d8;
+            display: flex;
+            padding: 0 16px;
+        }
+        .tab-bar .tab {
+            padding: 12px 20px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        .tab-bar .tab:hover { color: #333; }
+        .tab-bar .tab.active {
+            color: var(--ids-color-primary);
+            border-bottom-color: var(--ids-color-primary);
+            font-weight: 600;
+        }
+
+        .content-area {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-card {
+            background: var(--ids-color-card-bg);
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 24px;
+        }
+
+        .action-bar {
+            background: white;
+            border-top: 1px solid #d8d8d8;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+        .action-bar .status { font-size: 13px; color: #666; }
+
+        /* Utility classes for prototype content */
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #333; }
+        .form-row { display: flex; gap: 16px; flex-wrap: wrap; }
+        .form-col { flex: 1; min-width: 200px; }
+        .section-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: #333; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+
+        /* Ensure content doesn't hide behind fixed action bar */
+        .content-area { padding-bottom: 80px; }
+    </style>
+</head>
+<body>
+    <!-- App Header -->
+    <div class="app-header">
+        <span class="logo">Infor Public Sector</span>
+        <span class="user-info">{{USER_NAME}} | {{AGENCY_NAME}}</span>
+    </div>
+
+    <!-- Module Navigation -->
+    <div class="module-nav">{{MODULE_NAME}}</div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+        {{#TABS}}
+        <div class="tab {{TAB_ACTIVE_CLASS}}">{{TAB_LABEL}}</div>
+        {{/TABS}}
+    </div>
+
+    <!-- Content Area (PROTOTYPE CONTENT GOES HERE) -->
+    <div class="content-area">
+        <div class="content-card">
+            <div id="prototype-content">
+                <!-- Developer agent injects prototype fields and logic here -->
+                {{PROTOTYPE_CONTENT}}
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+        <div>
+            <ids-button id="btn-save" appearance="primary">
+                <span slot="text">Save</span>
+            </ids-button>
+            <ids-button id="btn-cancel" appearance="secondary">
+                <span slot="text">Cancel</span>
+            </ids-button>
+        </div>
+        <div class="status">Status: {{RECORD_STATUS}}</div>
+    </div>
+
+    <!-- Prototype Script -->
+    <script>
+        {{PROTOTYPE_SCRIPT}}
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "log-analyst",
+  "description": "Analyzes observability data (logs, metrics, traces), correlates errors with code modules, identifies error patterns, and maps runtime issues to source files.",
+  "prompt": "file://./log-analyst.md",
+  "tools": ["*"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "skill://.kiro/agents/skills/log-analyst/**/SKILL.md",
+    "skill://.kiro/agents/skills/shared/**/SKILL.md"
+  ],
+  "includeMcpJson": true
+}

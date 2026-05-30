@@ -1,0 +1,13 @@
+{
+  "name": "orchestrator",
+  "description": "Central coordinator that analyzes requests, classifies routing mode, decomposes work, and delegates to specialized SDLC agents.",
+  "prompt": "file://./orchestrator.md",
+  "tools": ["*"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://.kiro/context/**/*",
+    "skill://.kiro/agents/skills/shared/**/SKILL.md",
+    "skill://.kiro/skills/**/SKILL.md"
+  ],
+  "includeMcpJson": true
+}

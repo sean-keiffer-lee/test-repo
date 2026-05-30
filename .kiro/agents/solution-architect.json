@@ -1,0 +1,12 @@
+{
+  "name": "solution-architect",
+  "description": "Designs technical architecture, component interactions, data models, and interface contracts.",
+  "prompt": "file://./solution-architect.md",
+  "tools": ["read", "write", "@builtin"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "skill://.kiro/agents/skills/solution-architect/**/SKILL.md",
+    "skill://.kiro/agents/skills/shared/**/SKILL.md"
+  ],
+  "includeMcpJson": true
+}

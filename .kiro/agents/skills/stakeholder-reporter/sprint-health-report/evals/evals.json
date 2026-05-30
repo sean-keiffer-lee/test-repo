@@ -1,0 +1,23 @@
+{
+  "skill_name": "sprint-health-report",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "generate a sprint health report for the bug buster team's current sprint",
+      "expected_output": "Agent resolves the board, finds active sprint, fetches all issues, generates full report with all sections (defects summary, missing details, stuck tickets, workload, burndown). Saves to scrum-reports/sprint-report-{date}.md.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "are there any tickets stuck in review or blocked in our current sprint? also check if anyone is overloaded",
+      "expected_output": "Agent recognizes this as a sprint health check, fetches sprint issues, focuses on sections 1.4 (stuck in review), 1.7 (blocked), and 1.8 (workload). Produces at minimum those sections even if not generating the full report.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "sprint is ending friday, give me a summary of where we stand — what's closing, what's carrying over",
+      "expected_output": "Agent recognizes end-of-sprint context, generates section 3 (summary) with completed vs planned, carryover items. Also includes burndown and alerts for anything that won't make it.",
+      "files": []
+    }
+  ]
+}

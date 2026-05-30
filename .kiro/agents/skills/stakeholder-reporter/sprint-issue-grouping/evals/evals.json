@@ -1,0 +1,26 @@
+{
+  "skill_name": "sprint-issue-grouping",
+  "evals": [
+    {
+      "id": 1,
+      "mode": "mock",
+      "prompt": "Group these 12 issues by root cause for Sprint Vielle",
+      "expected_output": "Grouped by root cause with tables and shared root cause markers",
+      "expectations": [
+        "Frontmatter has agent",
+        "Frontmatter has workflow_id",
+        "Frontmatter has task_id",
+        "Frontmatter has status",
+        "Frontmatter has confidence",
+        "Frontmatter has timestamp",
+        "Output has ## Summary",
+        "Output contains | # | Key | Summary |",
+        "Output contains **Shared Root Cause**"
+      ],
+      "mock_response": "---\nagent: stakeholder-reporter\nworkflow_id: wf-05-22-2026-001\ntask_id: task-issue-grouping\nstatus: completed\nconfidence: high\ntimestamp: 05-22-2026 06:00\n---\n\n# Issue Grouping — Sprint Vielle (12 Issues)\n\n## Summary\n\n12 issues grouped into 3 clusters. Groups 1-2 share root causes enabling batch fixes.\n\n## Group 1: Button Action Menu Failures\n\n**Shared Root Cause**: Event handler binding lost during re-render in `idsButton.ts`\n**Primary Fix File(s)**: `idsButton.ts`\n**Confidence**: High\n**Shared Fix Possible**: Yes — single fix\n\n| # | Key | Summary | Type | Priority | Assignee | Status |\n|---|-----|---------|------|----------|----------|--------|\n| 1 | OAR-1001 | Button click unresponsive after tab switch | Bug | Critical | slee | Open |\n| 2 | OAR-1002 | Action menu fails to open on second click | Bug | Major | slee | Open |\n| 3 | OAR-1003 | Button tooltip persists after navigation | Internal Defect | Minor | unassigned | Open |\n\n## Group 2: Dropdown Rendering Issues\n\n**Shared Root Cause**: Z-index conflict with modal overlay in `idsDropdown.ts`\n**Primary Fix File(s)**: `idsDropdown.ts`\n**Confidence**: Medium\n**Shared Fix Possible**: Partial\n\n| # | Key | Summary | Type | Priority | Assignee | Status |\n|---|-----|---------|------|----------|----------|--------|\n| 4 | OAR-1004 | Dropdown hidden behind modal | Bug | Critical | jdoe | Open |\n| 5 | OAR-1005 | Dropdown selection clears on scroll | Bug | Major | jdoe | Open |\n\n## Recommendations\n\n- Assign Group 1 first (Critical priority, shared fix)\n- Group 2 needs investigation before sprint start\n",
+      "mock_tool_calls": [
+        {"tool": "jira_search", "input": {"jql": "sprint = 174865 AND status != Done"}, "response": {"issues": [{"key": "OAR-1001"}, {"key": "OAR-1002"}]}}
+      ]
+    }
+  ]
+}

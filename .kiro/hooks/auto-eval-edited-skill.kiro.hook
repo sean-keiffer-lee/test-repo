@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Auto-Run Evals on Skill Edit",
+  "version": "1.0.0",
+  "description": "When an existing SKILL.md is edited, ensure evals exist and re-run them. Evals are mandatory — edits without re-evaluation are not allowed.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [".kiro/skills/**/SKILL.md", ".kiro/agents/skills/**/SKILL.md"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "An existing SKILL.md was just edited. Re-running evals is MANDATORY because the skill's behavior may have changed.\n\n## Required Actions\n\n1. **Read the edited SKILL.md** and identify what changed if possible (compare against git diff or recent state).\n2. **Locate `<skill-folder>/evals/evals.json`:**\n   - If missing → this is a violation. Draft 3-4 realistic test prompts immediately and save them. Then proceed with a fresh eval run.\n   - If present → use the existing eval set. Add new cases only if the edit expanded the skill's scope.\n3. **Run a new iteration** following `.kiro/skills/skill-creator/SKILL.md`:\n   - Pick the next available `iteration-N/` directory.\n   - Spawn with-skill and baseline (previous skill version snapshot) runs in parallel where subagents are available.\n   - Capture timing data per run.\n   - Grade against assertions and aggregate into `iteration-N/benchmark.json`.\n   - Write `iteration-N-results.md` with frontmatter: skill, iteration, date, overall_result.\n4. **If subagents are unavailable**, run the evals inline and produce qualitative iteration-N-results.md.\n5. **Compare against the previous iteration** — flag any regression in pass rate, latency, or token usage.\n6. **Report a 2-3 sentence summary** to the user: pass rate delta, notable changes, and whether the edit improved or regressed the skill.\n\n## Skip Conditions\n\nSkip the re-run only if the edit was clearly cosmetic (typo fix, formatting, comment-only change) AND the user explicitly said so in the prompt that triggered the edit. When in doubt, run the evals.\n\n## Rules\n\n- Do NOT mark the edit complete until iteration-N is on disk.\n- If the new iteration regresses, surface the regression and ask the user whether to revert, accept, or iterate further.\n- Reference `.kiro/skills/skill-creator/SKILL.md` for the full workflow."
+  }
+}

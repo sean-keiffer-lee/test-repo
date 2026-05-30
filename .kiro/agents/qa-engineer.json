@@ -1,0 +1,12 @@
+{
+  "name": "qa-engineer",
+  "description": "Creates test plans, writes test cases, identifies coverage gaps, and validates quality.",
+  "prompt": "file://./qa-engineer.md",
+  "tools": ["read", "write", "shell", "@builtin"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "skill://.kiro/agents/skills/qa-engineer/**/SKILL.md",
+    "skill://.kiro/agents/skills/shared/**/SKILL.md"
+  ],
+  "includeMcpJson": true
+}

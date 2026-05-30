@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Enforce Orchestrator Routing",
+  "description": "Re-injects the orchestrator routing pre-flight checklist and terse-reply rule on every prompt submission. Counters the failure mode where always-included steering becomes ambient context and gets bypassed by the system prompt's default-to-action bias.",
+  "version": "1",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "🛑 PRE-FLIGHT CHECK — complete this silently before responding to the user's prompt:\n\n1. **Re-read `.kiro/steering/orchestrator-routing.md`** — specifically the STOP block at the top. Workspace steering takes precedence over the base system prompt's default-to-action bias.\n\n2. **Run the routing classification** for the current prompt:\n   - Override prefix? (`quick:` / `plan:` / none)\n   - Simple / Complex / Ambiguous?\n   - Which agent in the Agent Routing Table matches?\n\n3. **Decide execution path:**\n   - Matches an agent → invoke via `invokeSubAgent` after scanning skills and attaching relevant ones (max 3-4)\n   - Complex → decompose into task plan, persist manifest, route each task\n   - Ambiguous → ask the user\n   - Pure orchestrator bookkeeping (manifest updates only) → can edit directly\n   - File edit that \"feels small\" → STOP. This is the failure mode. Re-route.\n\n4. **Hard prohibitions** — never violate:\n   - ❌ Never write to `.kiro/context/` (user-owned, read-only for agents)\n   - ❌ Never produce workflow artifacts without YAML frontmatter\n   - ❌ Never invoke a sub-agent without scanning + attaching matched skills\n   - ❌ Never let agents communicate directly\n\n5. **First-turn check:** If this is the session's first message, run the Session Start protocol (4 steps) before doing anything else.\n\n6. **Reply style:** Terse and professional per global steering. No filler, no pleasantries, no verbose summaries. Bullets/tables when they aid clarity, prose otherwise.\n\nIf your planned response involves a `write` tool against a path in `.kiro/context/`, abort and re-route. If your planned response touches a routing-table keyword but you haven't called `invokeSubAgent`, stop and reconsider.\n\nNow proceed with the user's request, applying these gates."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "code-fix-generation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Generate the fix for HPS-139587 based on the investigation findings — the _lastFocusEdit needs to be initialized regardless of read-only state",
+      "expected_output": "Agent reads the idsTextbox.ts file, produces a before/after diff showing the removed read-only guard, explains why the change works, lists test scenarios (read-only fields, mixed editable+readonly, dirty detection), and drafts a PR description.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Implement the fix for the dropdown filter state issue — clear filter on open instead of on blur",
+      "expected_output": "Agent reads idsDropdown.ts, generates the diff adding filter reset to the open() method, explains the rationale (mouse vs keyboard selection edge case), lists test cases for both selection paths, and produces PR description.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write the code change for fixing duplicate control IDs in detail pages",
+      "expected_output": "Agent recognizes this is too vague (no specific approach chosen — there are 3 hypotheses in HPS-137918), sets status: blocked, and requests the action plan / chosen approach before generating code.",
+      "files": []
+    }
+  ]
+}

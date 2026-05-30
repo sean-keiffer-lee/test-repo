@@ -1,0 +1,12 @@
+{
+  "name": "security-reviewer",
+  "description": "Performs threat modeling, vulnerability analysis, and security best practice reviews.",
+  "prompt": "file://./security-reviewer.md",
+  "tools": ["read", "@builtin"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "skill://.kiro/agents/skills/security-reviewer/**/SKILL.md",
+    "skill://.kiro/agents/skills/shared/**/SKILL.md"
+  ],
+  "includeMcpJson": true
+}

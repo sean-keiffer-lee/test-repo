@@ -1,0 +1,16 @@
+{
+  "name": "finance-tracker",
+  "version": "1.0.0",
+  "description": "Receipt scanner expense tracker prototype",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "dependencies": {
+    "tesseract.js": "^5.1.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}

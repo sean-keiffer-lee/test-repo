@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Backfill Missing Skill Evals",
+  "version": "1.0.0",
+  "description": "Manually triggered hook that scans all skills under .kiro/skills/ and .kiro/agents/skills/, identifies any skill without an evals/evals.json file or without at least one iteration-N-results.md, and runs the eval workflow to backfill them.",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Scan every skill folder under `.kiro/skills/` and `.kiro/agents/skills/` and backfill any missing evals.\n\n## Discovery\n\n1. A folder is a skill if it contains a `SKILL.md` file. Folders without `SKILL.md` are grouping folders — skip them.\n2. For each skill folder, check:\n   - Does `<skill>/evals/` exist?\n   - Does `<skill>/evals/evals.json` exist and contain at least one eval entry?\n   - Does at least one `<skill>/evals/iteration-*-results.md` exist?\n3. Build a list of skills that fail any of these checks. Categorize as:\n   - **Missing evals.json** — needs prompts drafted\n   - **No iteration results** — has prompts but never ran\n   - **Both missing** — full backfill required\n\n## Reporting Phase\n\nBefore making changes, present the list to the user grouped by category, with the skill path and the skill's `description` (from frontmatter) for context. Ask: \"Backfill all of these now, a subset, or skip?\"\n\n## Backfill Phase\n\nFor each approved skill, follow `.kiro/skills/skill-creator/SKILL.md`:\n\n1. **Draft eval prompts** if missing — 3-4 realistic test cases matching the skill's triggers and expected outputs. Save to `<skill>/evals/evals.json` using the standard schema.\n2. **Run the evals** — spawn parallel subagent runs where available; otherwise inline.\n3. **Grade and aggregate** — write `<skill>/evals/iteration-1/benchmark.json` and `<skill>/evals/iteration-1-results.md` with frontmatter: skill, iteration, date, overall_result.\n4. **Surface failures** — if any skill fails its own evals during backfill, that's a signal the skill itself needs revision. Flag it but continue to the next.\n\n## Special Cases\n\n- `.kiro/skills/skill-creator/` is the meta-skill that runs all evals. It is exempt from this backfill — note it in the report but do not run evals against it.\n- Skills containing only loose `.md` files (no `SKILL.md`) are not skills — surface them as a separate \"format violation\" category for the user.\n\n## Final Report\n\nSummarize: skills backfilled, skills that passed, skills that failed and need revision, skills skipped or flagged."
+  }
+}

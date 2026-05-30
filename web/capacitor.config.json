@@ -1,0 +1,13 @@
+{
+  "appId": "com.financetracker.app",
+  "appName": "Finance Tracker",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "Camera": {
+      "presentationStyle": "fullScreen"
+    }
+  }
+}

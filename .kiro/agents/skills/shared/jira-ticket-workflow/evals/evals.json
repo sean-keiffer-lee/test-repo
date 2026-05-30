@@ -1,0 +1,23 @@
+{
+  "skill_name": "jira-ticket-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "summarize HPS-140546 for the standup — what's the status, who owns it, and is it at risk?",
+      "expected_output": "Agent fetches ticket, extracts key fields (Blocker, Build, Stanley Law), references it properly as HPS-140546, interprets Build status correctly, flags as Blocker priority needing attention.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "group the current sprint tickets by priority and flag anything that needs immediate attention",
+      "expected_output": "Agent groups by Blocker/Critical/Major/Minor, flags unassigned Blockers and Criticals, identifies stale tickets, uses proper ticket key format in output tables.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "check if there are any tickets where work has started but the status hasn't been updated",
+      "expected_output": "Agent searches for Open/Approved tickets with PR/commit links in comments, correctly identifies the pattern as 'work started but status not updated', produces actionable list.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "technical-writer",
+  "description": "Produces documentation, API docs, user guides, and maintains project knowledge bases.",
+  "prompt": "file://./technical-writer.md",
+  "tools": ["read", "write", "@builtin"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "skill://.kiro/agents/skills/technical-writer/**/SKILL.md",
+    "skill://.kiro/agents/skills/shared/**/SKILL.md"
+  ],
+  "includeMcpJson": true
+}

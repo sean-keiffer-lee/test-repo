@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Tracker</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #1a1a2e; color: #eee; }
+    
+    .app { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; }
+    
+    /* Left panel - Scanner */
+    .scanner-panel { padding: 24px; border-right: 1px solid #333; overflow-y: auto; }
+    .scanner-panel h2 { margin-bottom: 16px; color: #4fc3f7; }
+    
+    .capture-area {
+      border: 2px dashed #555; border-radius: 12px; padding: 40px; text-align: center;
+      cursor: pointer; transition: border-color 0.2s; margin-bottom: 16px;
+    }
+    .capture-area:hover { border-color: #4fc3f7; }
+    .capture-area img { max-width: 100%; max-height: 300px; border-radius: 8px; }
+    .capture-area p { color: #888; margin-top: 8px; }
+    
+    .camera-btn {
+      width: 100%; padding: 12px; background: #4fc3f7; color: #000; border: none;
+      border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 8px;
+    }
+    .camera-btn:hover { background: #29b6f6; }
+    .camera-btn:disabled { background: #555; color: #888; cursor: not-allowed; }
+    
+    .scan-btn {
+      width: 100%; padding: 12px; background: #66bb6a; color: #000; border: none;
+      border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 16px;
+    }
+    .scan-btn:hover { background: #4caf50; }
+    .scan-btn:disabled { background: #555; color: #888; cursor: not-allowed; }
+    
+    .progress { margin: 12px 0; }
+    .progress-bar { height: 4px; background: #333; border-radius: 2px; overflow: hidden; }
+    .progress-fill { height: 100%; background: #4fc3f7; width: 0%; transition: width 0.3s; }
+    .progress-text { font-size: 12px; color: #888; margin-top: 4px; }
+    
+    /* Parsed items */
+    .parsed-items { margin-top: 16px; }
+    .parsed-items h3 { margin-bottom: 8px; color: #aaa; }
+    .item-row {
+      display: flex; gap: 8px; margin-bottom: 8px; align-items: center;
+    }
+    .item-row input {
+      flex: 1; padding: 8px; background: #2a2a3e; border: 1px solid #444;
+      border-radius: 6px; color: #eee; font-size: 13px;
+    }
+    .item-row .price-input { width: 80px; flex: none; }
+    .item-row button {
+      padding: 6px 10px; background: #ef5350; border: none; border-radius: 6px;
+      color: #fff; cursor: pointer; font-size: 12px;
+    }
+    .add-item-btn {
+      padding: 8px 16px; background: #333; border: 1px solid #555; border-radius: 6px;
+      color: #aaa; cursor: pointer; font-size: 13px; margin-top: 8px;
+    }
+    .add-item-btn:hover { border-color: #4fc3f7; color: #4fc3f7; }
+    
+    .save-expense-btn {
+      width: 100%; padding: 14px; background: #ab47bc; color: #fff; border: none;
+      border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 16px;
+    }
+    .save-expense-btn:hover { background: #9c27b0; }
+    
+    /* Right panel - Expense list */
+    .expenses-panel { padding: 24px; overflow-y: auto; }
+    .expenses-panel h2 { margin-bottom: 16px; color: #ce93d8; }
+    
+    .total-bar {
+      background: #2a2a3e; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .total-bar .label { color: #888; }
+    .total-bar .amount { font-size: 24px; font-weight: 700; color: #4fc3f7; }
+    
+    .expense-card {
+      background: #2a2a3e; border-radius: 8px; padding: 14px; margin-bottom: 10px;
+      border-left: 3px solid #4fc3f7;
+    }
+    .expense-card .header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .expense-card .store { font-weight: 600; }
+    .expense-card .date { color: #888; font-size: 12px; }
+    .expense-card .items { font-size: 13px; color: #aaa; }
+    .expense-card .card-total { font-weight: 600; color: #4fc3f7; margin-top: 6px; }
+    .expense-card .delete-btn {
+      background: none; border: none; color: #ef5350; cursor: pointer; font-size: 12px;
+    }
+    
+    .empty-state { text-align: center; color: #555; margin-top: 60px; }
+    .empty-state p { margin-top: 8px; }
+
+    /* Video modal for camera */
+    .camera-modal {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9); z-index: 1000; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .camera-modal.active { display: flex; }
+    .camera-modal video { max-width: 80%; max-height: 60%; border-radius: 12px; }
+    .camera-modal .controls { margin-top: 16px; display: flex; gap: 12px; }
+    .camera-modal button {
+      padding: 12px 24px; border: none; border-radius: 8px; font-size: 14px;
+      font-weight: 600; cursor: pointer;
+    }
+    .camera-modal .snap-btn { background: #4fc3f7; color: #000; }
+    .camera-modal .close-btn { background: #ef5350; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Left: Scanner -->
+    <div class="scanner-panel">
+      <h2>📸 Scan Receipt</h2>
+      
+      <div class="capture-area" id="captureArea">
+        <p>Click to select an image or use camera</p>
+      </div>
+      
+      <button class="camera-btn" id="cameraBtn">📷 Use Camera</button>
+      <button class="camera-btn" id="fileBtn" style="background: #78909c;">📁 Select Image File</button>
+      <button class="scan-btn" id="scanBtn" disabled>🔍 Scan Receipt (OCR)</button>
+      
+      <div class="progress" id="progress" style="display:none;">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="progress-text" id="progressText">Initializing OCR...</p>
+      </div>
+      
+      <div class="parsed-items" id="parsedItems" style="display:none;">
+        <h3>Parsed Items</h3>
+        <div id="itemsList"></div>
+        <button class="add-item-btn" id="addItemBtn">+ Add Item</button>
+        
+        <div style="margin-top: 12px;">
+          <label style="font-size: 13px; color: #888;">Store Name</label>
+          <input type="text" id="storeName" style="width:100%; padding:8px; background:#2a2a3e; border:1px solid #444; border-radius:6px; color:#eee; margin-top:4px;">
+        </div>
+        
+        <button class="save-expense-btn" id="saveBtn">💾 Save Expense</button>
+      </div>
+    </div>
+    
+    <!-- Right: Expense List -->
+    <div class="expenses-panel">
+      <h2>💰 Expenses</h2>
+      <div class="total-bar">
+        <span class="label">Total Spent</span>
+        <span class="amount" id="totalAmount">$0.00</span>
+      </div>
+      <div id="expensesList">
+        <div class="empty-state">
+          <p>📋</p>
+          <p>No expenses yet. Scan a receipt to get started.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Camera Modal -->
+  <div class="camera-modal" id="cameraModal">
+    <video id="cameraVideo" autoplay></video>
+    <canvas id="cameraCanvas" style="display:none;"></canvas>
+    <div class="controls">
+      <button class="snap-btn" id="snapBtn">📸 Capture</button>
+      <button class="close-btn" id="closeCameraBtn">✕ Close</button>
+    </div>
+  </div>
+  
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "skill_name": "output-formatting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "create initial findings for a bug where the login page crashes on mobile browsers",
+      "expected_output": "Agent produces a markdown file with correct YAML frontmatter (all required fields), proper heading structure (Summary, Findings, Recommendations), MM-DD-YYYY date format, concise writing style, and proper file naming.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "write a summary of the sprint tickets grouped by assignee in a table format",
+      "expected_output": "Agent uses proper markdown tables with header rows, consistent column ordering, ticket keys in code format, and keeps cell content concise. Document has frontmatter and follows the standard skeleton.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "document the action plan for fixing the database timeout issue — include steps, estimates, and who should do what",
+      "expected_output": "Agent produces structured document with frontmatter, numbered steps (ordered list for sequence), time estimates in a table, clear assignee references, and stays within 300-800 word target for action plans.",
+      "files": []
+    }
+  ]
+}

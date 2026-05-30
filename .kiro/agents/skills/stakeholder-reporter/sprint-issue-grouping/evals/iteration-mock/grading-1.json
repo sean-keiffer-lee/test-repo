@@ -1,0 +1,68 @@
+{
+  "expectations": [
+    {
+      "text": "Frontmatter has agent",
+      "passed": true,
+      "evidence": "Field 'agent' found with value 'stakeholder-reporter'"
+    },
+    {
+      "text": "Frontmatter has workflow_id",
+      "passed": true,
+      "evidence": "Field 'workflow_id' found with value 'wf-05-22-2026-001'"
+    },
+    {
+      "text": "Frontmatter has task_id",
+      "passed": true,
+      "evidence": "Field 'task_id' found with value 'task-issue-grouping'"
+    },
+    {
+      "text": "Frontmatter has status",
+      "passed": true,
+      "evidence": "Field 'status' found with value 'completed'"
+    },
+    {
+      "text": "Frontmatter has confidence",
+      "passed": true,
+      "evidence": "Field 'confidence' found with value 'high'"
+    },
+    {
+      "text": "Frontmatter has timestamp",
+      "passed": true,
+      "evidence": "Field 'timestamp' found with value '05-22-2026 06:00'"
+    },
+    {
+      "text": "Output has ## Summary",
+      "passed": true,
+      "evidence": "Found '## Summary' at line 12"
+    },
+    {
+      "text": "Output contains | # | Key | Summary |",
+      "passed": true,
+      "evidence": "Found '| # | Key | Summary |' at line 23"
+    },
+    {
+      "text": "Output contains **Shared Root Cause**",
+      "passed": true,
+      "evidence": "Found '**Shared Root Cause**' at line 18"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1
+  },
+  "execution_metrics": {
+    "tool_calls": {
+      "jira_search": 1
+    },
+    "total_tool_calls": 1,
+    "total_steps": 1,
+    "errors_encountered": 0,
+    "output_chars": 1569,
+    "transcript_chars": 0
+  },
+  "timing": {
+    "total_duration_seconds": 0.002
+  }
+}
